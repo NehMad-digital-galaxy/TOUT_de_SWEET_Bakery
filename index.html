@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#35121F" />
+  <title>Maison Velours | Bespoke Cake Atelier — Dubai</title>
+  <meta name="description" content="A bespoke cake atelier in Dubai. Explore the collection, personalise a cake and enquire directly through WhatsApp." />
+
+  <meta property="og:title" content="Maison Velours | Bespoke Cake Atelier" />
+  <meta property="og:description" content="Bespoke cakes made to order in Dubai, UAE." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            burgundy: { 950: '#241018', 900: '#35121F', 800: '#692B3C', 700: '#865966' },
+            rose: {
+              luxury: '#A87980',
+              blush: '#E2D4D0',
+              light: '#F1EBE4',
+              petal: '#C49A9B',
+              champagne: '#B49A78',
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+
+  <style>
+    :root {
+      --oxblood: #241018;
+      --burgundy: #35121F;
+      --wine: #692B3C;
+      --antique-rose: #A87980;
+      --blush: #E2D4D0;
+      --ivory: #F1EBE4;
+      --champagne: #B49A78;
+      --paper: #FBF9F6;
+      --line: rgba(53,18,31,.16);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      background: var(--ivory);
+      color: var(--oxblood);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    html[dir="rtl"] body { font-family: 'Amiri', 'Plus Jakarta Sans', serif; }
+    ::selection { background: var(--wine); color: #fff; }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--oxblood); }
+    ::-webkit-scrollbar-thumb { background: var(--antique-rose); border-radius: 2px; }
+
+    h1, h2, h3, h4, .font-serif { font-family: "Cormorant Garamond", Georgia, serif !important; }
+
+    .hero-burgundy-radial { background: linear-gradient(118deg, #241018 0%, #35121F 62%, #4A2933 100%); }
+    .assembly-studio-bg { background: radial-gradient(ellipse at 52% 40%, #55303A 0%, #35121F 54%, #241018 100%); }
+    .burgundy-glass { background: rgba(36,16,24,.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+    .light-rose-card { background: var(--paper); border: 1px solid rgba(53,18,31,.13); border-radius: 6px; box-shadow: 0 10px 30px -26px rgba(36,16,24,.5); transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease; }
+    .light-rose-card:hover { transform: translateY(-2px); border-color: rgba(105,43,60,.32); box-shadow: 0 18px 34px -28px rgba(36,16,24,.55); }
+
+    .btn-rose-couture { background: var(--champagne); color: var(--oxblood); border: 1px solid var(--champagne); border-radius: 3px; transition: background .25s ease, transform .2s ease; }
+    .btn-rose-couture:hover { background: #C8B292; transform: translateY(-1px); }
+    .btn-burgundy-couture { background: var(--burgundy); color: var(--paper); border: 1px solid var(--burgundy); border-radius: 3px; transition: background .25s ease, transform .2s ease; }
+    .btn-burgundy-couture:hover { background: var(--wine); transform: translateY(-1px); }
+
+    .couture-input { background: var(--paper); border: 1px solid rgba(53,18,31,.22); color: var(--oxblood); border-radius: 3px; padding: .75rem 1rem; font-size: .875rem; transition: border-color .2s, box-shadow .2s; }
+    .couture-input:focus { outline: none; background: #fff; border-color: var(--wine); box-shadow: 0 0 0 2px rgba(105,43,60,.12); }
+
+    .stage-pill { border-radius: 3px; transition: all .2s; cursor: pointer; border: 1px solid rgba(180,154,120,.35); }
+    .stage-pill.active { background: var(--champagne) !important; color: var(--oxblood) !important; border-color: var(--champagne) !important; }
+    .stage-pill:hover:not(.active) { border-color: var(--champagne); color: #fff; }
+
+    .cat-tab { border-radius: 2px; transition: all .2s; }
+    .cat-tab.active { background: var(--burgundy) !important; color: #fff !important; border-color: var(--burgundy) !important; }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    #cake-canvas-wrap { position: relative; width: 100%; height: 100%; min-height: 480px; }
+    #cake-canvas-wrap canvas { display: block; width: 100% !important; height: 100% !important; }
+
+    .nav-link { position: relative; }
+    .nav-link::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 1px; background: var(--champagne); transition: width .25s; }
+    .nav-link:hover::after { width: 100%; }
+
+    .mobile-menu { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+    .mobile-menu.open { max-height: 500px; }
+
+    .whatsapp-float { position: fixed; bottom: 24px; right: 24px; z-index: 40; width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #25D366; color: #fff; font-size: 26px; box-shadow: 0 10px 28px -8px rgba(37,211,102,.5); transition: transform .25s; }
+    .whatsapp-float:hover { transform: scale(1.06); }
+
+    .modal-backdrop { position: fixed; inset: 0; z-index: 100; background: rgba(20,8,13,.7); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 1rem; }
+    .modal-backdrop.open { display: flex; }
+
+    /* ---------- VIDEO HERO ---------- */
+    .hero-video {
+      object-position: right center;
+      filter: contrast(1.08) saturate(1.15) brightness(0.98);
+    }
+    .hero-overlay {
+      background: linear-gradient(
+        90deg,
+        rgba(241,235,228,0.85) 0%,
+        rgba(241,235,228,0.55) 28%,
+        rgba(241,235,228,0.15) 55%,
+        rgba(241,235,228,0) 75%
+      );
+    }
+
+    @media (max-width: 1023px) {
+      .hero-video { object-position: 72% center; }
+      .hero-overlay {
+        background: linear-gradient(90deg,
+          rgba(241,235,228,0.96) 0%,
+          rgba(241,235,228,0.84) 55%,
+          rgba(241,235,228,0.45) 100%);
+      }
+    }
+
+    @media (max-width: 767px) {
+      #home { min-height: 100svh; align-items: flex-end; }
+      .hero-video { object-position: 72% top; }
+      .hero-overlay {
+        background: linear-gradient(180deg,
+          rgba(241,235,228,0.10) 0%,
+          rgba(241,235,228,0.55) 42%,
+          rgba(241,235,228,0.96) 100%);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+      .hero-video { display: none; }
+    }
+
+
+
+        /* Featured Carousel Styles */
+    .perspective-1000 { perspective: 1000px; }
+    
+    .feat-card {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: #FBF9F6;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 20px 40px -10px rgba(36,16,24,0.15);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+      border: 1px solid rgba(53,18,31,0.05);
+      overflow: hidden;
+    }
+
+    .feat-card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 8px;
+      position: absolute;
+      inset: 0;
+      opacity: 0.9;
+      transition: transform 0.6s ease;
+    }
+
+    .feat-card-badge {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      padding: 6px 14px;
+      border: 1px solid #35121F;
+      border-radius: 50px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #35121F;
+      background: rgba(251,249,246,0.8);
+      backdrop-filter: blur(4px);
+      z-index: 10;
+    }
+
+    /* The 3D Stack States */
+    .feat-card.pos-center {
+      transform: translateX(0) scale(1);
+      z-index: 30;
+      opacity: 1;
+    }
+    .feat-card.pos-left {
+      transform: translateX(-40%) scale(0.85) rotate(-4deg);
+      z-index: 20;
+      opacity: 0.8;
+    }
+    .feat-card.pos-right {
+      transform: translateX(40%) scale(0.85) rotate(4deg);
+      z-index: 20;
+      opacity: 0.8;
+    }
+    .feat-card.pos-hidden {
+      transform: translateX(0) scale(0.7);
+      z-index: 10;
+      opacity: 0;
+    }
+        /* Featured Cupcake Carousel Styles */
+    .perspective-1000 { perspective: 1200px; }
+    
+    .feat-card {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 25px 50px -12px rgba(36,16,24,0.15);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.7s cubic-bezier(0.34, 1.56, 0.64, 1); /* Bouncy animation */
+      overflow: hidden;
+    }
+
+    /* Soft inner circle for the cupcake to sit on */
+    .feat-card::before {
+      content: '';
+      position: absolute;
+      width: 70%;
+      height: 70%;
+      background: radial-gradient(circle, #FBF9F6 0%, transparent 70%);
+      border-radius: 50%;
+      top: 15%;
+      z-index: 1;
+    }
+
+    .feat-card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain; /* Contains the whole cupcake */
+      position: relative;
+      z-index: 2;
+      filter: drop-shadow(0 15px 20px rgba(0,0,0,0.15)); /* 3D Shadow for cupcake */
+      transition: transform 0.6s ease;
+    }
+
+    .feat-card-badge {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      padding: 6px 14px;
+      border: 1px solid #35121F;
+      border-radius: 50px;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #35121F;
+      background: rgba(251,249,246,0.9);
+      z-index: 10;
+    }
+
+    /* The 3D Stack States */
+    .feat-card.pos-center {
+      transform: translateX(0) translateZ(0) scale(1);
+      z-index: 30;
+      opacity: 1;
+    }
+    .feat-card.pos-center .feat-card-img {
+      transform: scale(1.05); /* Slight zoom on active card */
+    }
+    .feat-card.pos-left {
+      transform: translateX(-40%) translateZ(-100px) scale(0.85) rotate(-6deg);
+      z-index: 20;
+      opacity: 0.6;
+    }
+    .feat-card.pos-right {
+      transform: translateX(40%) translateZ(-100px) scale(0.85) rotate(6deg);
+      z-index: 20;
+      opacity: 0.6;
+    }
+    .feat-card.pos-hidden {
+      transform: translateX(0) translateZ(-200px) scale(0.7);
+      z-index: 10;
+      opacity: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= TOP BAR ================= -->
+  <div class="bg-burgundy-950 border-b border-rose-luxury/20 text-[11px] sm:text-xs tracking-[0.2em] uppercase text-rose-blush py-2.5 px-4 text-center relative z-50">
+    <span class="text-rose-luxury mr-2"><i class="fa-solid fa-spa"></i></span>
+    <span>Bespoke cakes · Made to order · Dubai, UAE</span>
+  </div>
+
+  <!-- ================= HEADER ================= -->
+<header class="sticky top-0 z-40 burgundy-glass border-b border-rose-luxury/20">
+  <div class="w-full px-4 sm:px-5 lg:px-6">
+    <div class="flex items-center justify-between h-20 gap-4">
+
+      <!-- Brand -->
+      <a href="#home" class="flex items-center gap-3 shrink-0">
+        <div class="w-11 h-11 rounded-sm border border-rose-luxury/70 bg-burgundy-800 flex items-center justify-center">
+          <span class="font-serif text-xl font-bold text-white tracking-wider">TS</span>
+        </div>
+        <div class="flex flex-col leading-none">
+          <span class="font-serif text-lg sm:text-xl font-semibold tracking-[0.14em] text-white whitespace-nowrap">TOUT de SWEET</span>
+          <span class="text-[10px] tracking-[0.28em] uppercase text-rose-luxury mt-1 whitespace-nowrap">Bespoke cake atelier · Dubai</span>
+        </div>
+      </a>
+
+      <!-- Nav -->
+      <nav class="hidden lg:flex items-center gap-5 xl:gap-8 text-[11px] xl:text-xs tracking-[0.16em] uppercase font-medium text-rose-blush whitespace-nowrap">
+        <a href="#home" class="nav-link hover:text-white transition-colors py-2">Home</a>
+        <a href="#story-assembly" class="nav-link text-rose-luxury hover:text-white transition-colors py-2">Layer Story</a>
+        <a href="#designer" class="nav-link hover:text-white transition-colors py-2">Custom Designer</a>
+        <a href="#boutique" class="nav-link hover:text-white transition-colors py-2">Collections</a>
+        <a href="#heritage" class="nav-link hover:text-white transition-colors py-2">Atelier</a>
+        <a href="#contact" class="nav-link hover:text-white transition-colors py-2">Delivery</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="lang-toggle" type="button" aria-label="Switch language"
+          class="h-10 px-3 rounded-sm border border-rose-luxury/35 text-xs font-semibold tracking-wider text-white hover:bg-rose-luxury hover:text-burgundy-900 transition-all">
+          <span id="lang-label">العربية</span>
+        </button>
+
+        <button id="open-admin-btn" type="button"
+          class="hidden xl:inline-flex items-center gap-1.5 h-10 px-3.5 rounded-sm border border-white/25 bg-burgundy-800/80 text-xs text-white hover:border-rose-luxury transition-all whitespace-nowrap">
+          <i class="fa-solid fa-sliders text-rose-luxury"></i>
+          <span>Admin</span>
+        </button>
+
+        <a href="#designer" class="btn-rose-couture h-10 inline-flex items-center px-5 text-xs font-bold tracking-[0.16em] uppercase whitespace-nowrap">
+          Create Cake
+        </a>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false"
+          class="lg:hidden h-10 w-10 rounded-sm border border-rose-luxury/30 text-white hover:text-rose-luxury flex items-center justify-center">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="mobile-menu lg:hidden bg-burgundy-900 border-t border-rose-luxury/20">
+    <div class="px-6 py-6 flex flex-col space-y-3 text-sm tracking-[0.18em] uppercase text-rose-blush">
+      <a href="#home" class="mobile-nav-link py-2 border-b border-rose-luxury/15 hover:text-white">Home</a>
+      <a href="#story-assembly" class="mobile-nav-link py-2 border-b border-rose-luxury/15 text-rose-luxury font-semibold">Layer Story</a>
+      <a href="#designer" class="mobile-nav-link py-2 border-b border-rose-luxury/15 hover:text-white">Custom Designer</a>
+      <a href="#boutique" class="mobile-nav-link py-2 border-b border-rose-luxury/15 hover:text-white">Collections</a>
+      <a href="#heritage" class="mobile-nav-link py-2 border-b border-rose-luxury/15 hover:text-white">Atelier</a>
+      <a href="#contact" class="mobile-nav-link py-2 border-b border-rose-luxury/15 hover:text-white">Delivery</a>
+    </div>
+  </div>
+</header>
+
+  <!-- ================= HERO (VIDEO) ================= -->
+  <section id="home" class="relative min-h-[85vh] lg:min-h-[90vh] flex items-center overflow-hidden bg-[#F1EBE4] text-[#35121F]">
+
+    <video
+      id="hero-video"
+      class="absolute inset-0 w-full h-full object-cover hero-video"
+      autoplay muted playsinline preload="metadata"
+      aria-hidden="true">
+      <source src="cakehero.mp4" type="video/mp4" />
+    </video>
+
+    <div class="absolute inset-0 hero-overlay"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16 lg:py-24">
+      <div class="max-w-lg reveal">
+        <p class="text-[#692B3C] text-[11px] tracking-[0.3em] uppercase mb-4 font-semibold">
+          Bespoke Cake Atelier · Dubai
+        </p>
+        <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-semibold text-[#241018] leading-[0.95] tracking-tight">
+          Cakes composed<br/>
+          <span class="italic font-normal text-[#692B3C]">layer by layer.</span>
+        </h1>
+        <p class="text-[#35121F]/85 text-base sm:text-lg max-w-md mt-6 leading-relaxed font-light">
+          Signature cakes and personal designs, finished with care for the moments you want to remember.
+        </p>
+        <div class="flex flex-wrap gap-4 mt-8">
+          <a href="#designer" class="btn-burgundy-couture px-7 py-3.5 text-xs font-bold tracking-[0.18em] uppercase inline-flex items-center gap-2.5">
+            <i class="fa-solid fa-crown"></i> Create your cake
+          </a>
+          <a href="#boutique" class="px-7 py-3.5 rounded-sm border border-[#35121F]/40 hover:bg-[#35121F] hover:text-[#FBF9F6] text-[#35121F] text-xs font-semibold tracking-[0.18em] uppercase transition-all">
+            View collection
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INTERACTIVE 3D CAKE DESIGNER ================= -->
+  <section id="designer" class="bg-[#F1EBE4] py-20 lg:py-28">
+    <div class="w-full px-4 sm:px-5 lg:px-8 max-w-7xl mx-auto">
+      
+      <!-- Header -->
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <p class="text-[#B49A78] text-[11px] tracking-[0.3em] uppercase mb-3 font-semibold">Bespoke Order</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-[#241018] leading-[1.05] tracking-tight mb-4">
+          Design your cake live
+        </h2>
+        <p class="text-[#692B3C]/80 text-sm sm:text-base">Select your preferences below. Your 3D cake and total bill update instantly.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+        
+        <!-- LEFT SIDE: LIVE 3D CAKE RENDER -->
+        <div class="lg:col-span-5 hidden lg:block">
+          <div class="sticky top-28 h-[calc(100vh-140px)] rounded-md overflow-hidden border border-[#35121F]/20 shadow-2xl bg-gradient-to-b from-[#FBF9F6] to-[#E7DFD8]">
+            
+            <!-- 3D Canvas Container -->
+            <div id="cake-3d-container" class="w-full h-full cursor-grab active:cursor-grabbing relative z-0"></div>
+
+            <!-- Overlay Text / Badge -->
+            <div class="absolute top-6 left-6 right-6 flex justify-between items-start pointer-events-none z-10">
+              <div class="inline-flex items-center gap-2 px-3 py-1 bg-white/80 backdrop-blur border border-[#35121F]/10 rounded-full shadow-sm">
+                <span class="w-2 h-2 rounded-full bg-[#692B3C] animate-pulse"></span>
+                <span class="text-[10px] tracking-[0.2em] uppercase text-[#35121F] font-semibold">Live 3D Preview</span>
+              </div>
+            </div>
+            
+            <div class="absolute bottom-6 left-6 right-6 pointer-events-none z-10 text-center">
+              <p class="text-xs text-[#35121F]/60 font-medium">Drag to rotate your cake</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDE: FORM DETAILS -->
+        <div class="lg:col-span-7 space-y-6">
+
+          <!-- 01. Size & Tiers -->
+          <div class="bg-[#FBF9F6] p-6 sm:p-8 rounded-md border border-[#35121F]/10 shadow-sm reveal">
+            <div class="flex justify-between items-end mb-5 border-b border-[#35121F]/10 pb-3">
+              <h3 class="font-serif text-2xl text-[#35121F]"><span class="text-[#B49A78] italic mr-2">01.</span> Size & Tiers</h3>
+              <span class="text-[10px] tracking-widest uppercase text-[#692B3C]/60">Serves 8 – 50+</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="size-group">
+              <button class="option-btn text-left p-4 rounded-sm border border-[#35121F] bg-[#35121F] text-white transition-all shadow-md" data-price="350" data-name="1 Tier (1KG)">
+                <span class="block font-semibold text-sm">1 Tier (1KG)</span>
+                <span class="block text-[11px] opacity-80 mt-1">10–12 Guests</span>
+                <span class="block text-xs font-semibold mt-2 text-[#B49A78]">AED 350</span>
+              </button>
+              <button class="option-btn text-left p-4 rounded-sm border border-[#35121F]/20 bg-[#F1EBE4] hover:border-[#35121F] transition-all text-[#35121F]" data-price="690" data-name="2 Tiers (2.5KG)">
+                <span class="block font-semibold text-sm">2 Tiers (2.5KG)</span>
+                <span class="block text-[11px] opacity-70 mt-1">24–28 Guests</span>
+                <span class="block text-xs font-semibold mt-2">AED 690</span>
+              </button>
+              <button class="option-btn text-left p-4 rounded-sm border border-[#35121F]/20 bg-[#F1EBE4] hover:border-[#35121F] transition-all text-[#35121F]" data-price="1250" data-name="3 Tiers (4.5KG)">
+                <span class="block font-semibold text-sm">3 Tiers (4.5KG)</span>
+                <span class="block text-[11px] opacity-70 mt-1">45–50 Guests</span>
+                <span class="block text-xs font-semibold mt-2">AED 1,250</span>
+              </button>
+              <button class="option-btn text-left p-4 rounded-sm border border-[#35121F]/20 bg-[#F1EBE4] hover:border-[#35121F] transition-all text-[#35121F]" data-price="1890" data-name="Custom Royal">
+                <span class="block font-semibold text-sm">Custom Royal</span>
+                <span class="block text-[11px] opacity-70 mt-1">60+ Guests</span>
+                <span class="block text-xs font-semibold mt-2">AED 1,890</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <!-- 02. Sponge Flavour -->
+          <div class="bg-[#FBF9F6] p-6 rounded-md border border-[#35121F]/10 shadow-sm reveal">
+            <h3 class="font-serif text-xl text-[#35121F] mb-4 border-b border-[#35121F]/10 pb-3"><span class="text-[#B49A78] italic mr-2">02.</span> Sponge Flavour</h3>
+            <div class="space-y-2" id="flavour-group">
+              <button class="option-btn w-full flex justify-between items-center p-3 rounded-sm border border-[#35121F] bg-[#35121F] text-white transition-all shadow-md" data-price="0" data-name="Golden Yellow – Vanilla Sponge">
+                <span class="text-sm font-medium">Golden Yellow – Vanilla Sponge</span><span class="text-xs opacity-80">Included</span>
+              </button>
+              <button class="option-btn w-full flex justify-between items-center p-3 rounded-sm border border-[#35121F]/20 bg-[#F1EBE4] hover:border-[#35121F] transition-all text-[#35121F]" data-price="0" data-name="Chocolate Brown – Chocolate Sponge">
+                <span class="text-sm font-medium">Chocolate Brown – Chocolate Sponge</span><span class="text-xs opacity-60">Included</span>
+              </button>
+              <button class="option-btn w-full flex justify-between items-center p-3 rounded-sm border border-[#35121F]/20 bg-[#F1EBE4] hover:border-[#35121F] transition-all text-[#35121F]" data-price="0" data-name="Deep Red – Red Velvet">
+                <span class="text-sm font-medium">Deep Red – Red Velvet</span><span class="text-xs opacity-60">Included</span>
+              </button>
+              <button class="option-btn w-full flex justify-between items-center p-3 rounded-sm border border-[#35121F]/20 bg-[#F1EBE4] hover:border-[#35121F] transition-all text-[#35121F]" data-price="0" data-name="Light Pink – Strawberry Sponge">
+                <span class="text-sm font-medium">Light Pink – Strawberry Sponge</span><span class="text-xs opacity-60">Included</span>
+              </button>
+              <button class="option-btn w-full flex justify-between items-center p-3 rounded-sm border border-[#35121F]/20 bg-[#F1EBE4] hover:border-[#35121F] transition-all text-[#35121F]" data-price="0" data-name="White / Ivory – Vanilla or White Choc">
+                <span class="text-sm font-medium">White / Ivory – Vanilla or White Choc</span><span class="text-xs opacity-60">Included</span>
+              </button>
+              <button class="option-btn w-full flex justify-between items-center p-3 rounded-sm border border-[#35121F]/20 bg-[#F1EBE4] hover:border-[#35121F] transition-all text-[#35121F]" data-price="0" data-name="Pistachio Green – Pistachio Sponge">
+                <span class="text-sm font-medium">Pistachio Green – Pistachio Sponge</span><span class="text-xs opacity-60">Included</span>
+              </button>
+            </div>
+          </div>
+
+            <!-- 03. Cream Filling -->
+            <div class="bg-[#FBF9F6] p-6 rounded-md border border-[#35121F]/10 shadow-sm reveal">
+              <h3 class="font-serif text-xl text-[#35121F] mb-4 border-b border-[#35121F]/10 pb-3"><span class="text-[#B49A78] italic mr-2">03.</span> Cream Filling</h3>
+              <div class="space-y-2" id="filling-group">
+                <button class="option-btn w-full flex justify-between items-center p-3 rounded-sm border border-[#35121F] bg-[#35121F] text-white transition-all shadow-md" data-price="0" data-name="Swiss Rose Buttercream">
+                  <span class="text-sm font-medium">Swiss Rose Buttercream</span><span class="text-xs opacity-80">Included</span>
+                </button>
+                <button class="option-btn w-full flex justify-between items-center p-3 rounded-sm border border-[#35121F]/20 bg-[#F1EBE4] hover:border-[#35121F] transition-all text-[#35121F]" data-price="25" data-name="Valrhona White Ganache">
+                  <span class="text-sm font-medium">Valrhona White Ganache</span><span class="text-xs opacity-60">+AED 25</span>
+                </button>
+                <button class="option-btn w-full flex justify-between items-center p-3 rounded-sm border border-[#35121F]/20 bg-[#F1EBE4] hover:border-[#35121F] transition-all text-[#35121F]" data-price="35" data-name="Pistachio Praline Cream">
+                  <span class="text-sm font-medium">Pistachio Praline Cream</span><span class="text-xs opacity-60">+AED 35</span>
+                </button>
+                <button class="option-btn w-full flex justify-between items-center p-3 rounded-sm border border-[#35121F]/20 bg-[#F1EBE4] hover:border-[#35121F] transition-all text-[#35121F]" data-price="25" data-name="Fresh Raspberry Mascarpone">
+                  <span class="text-sm font-medium">Raspberry Mascarpone</span><span class="text-xs opacity-60">+AED 25</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 04. Buttercream Frosting Colour -->
+          <div class="bg-[#FBF9F6] p-6 sm:p-8 rounded-md border border-[#35121F]/10 shadow-sm reveal">
+            <h3 class="font-serif text-xl text-[#35121F] mb-5 border-b border-[#35121F]/10 pb-3"><span class="text-[#B49A78] italic mr-2">04.</span> Buttercream Colour</h3>
+            <div class="flex flex-wrap gap-2" id="color-group">
+              <button class="option-btn flex items-center gap-2 px-3 py-2 rounded-sm border border-[#35121F] bg-[#35121F] text-white transition-all shadow-md" data-name="Rosewater">
+                <span class="w-4 h-4 rounded-sm bg-[#C49A9B]"></span><span class="text-sm">Rosewater</span>
+              </button>
+              <button class="option-btn flex items-center gap-2 px-3 py-2 rounded-sm border border-[#35121F]/20 bg-[#F1EBE4] hover:border-[#35121F] transition-all text-[#35121F]" data-name="Warm Ivory">
+                <span class="w-4 h-4 rounded-sm bg-[#F1EBE4] border border-[#35121F]/20"></span><span class="text-sm">Warm Ivory</span>
+              </button>
+              <button class="option-btn flex items-center gap-2 px-3 py-2 rounded-sm border border-[#35121F]/20 bg-[#F1EBE4] hover:border-[#35121F] transition-all text-[#35121F]" data-name="Burgundy Velvet">
+                <span class="w-4 h-4 rounded-sm bg-[#35121F]"></span><span class="text-sm">Burgundy Velvet</span>
+              </button>
+              <button class="option-btn flex items-center gap-2 px-3 py-2 rounded-sm border border-[#35121F]/20 bg-[#F1EBE4] hover:border-[#35121F] transition-all text-[#35121F]" data-name="Champagne">
+                <span class="w-4 h-4 rounded-sm bg-[#B49A78]"></span><span class="text-sm">Champagne</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <!-- 05. Decoration Style -->
+            <div class="bg-[#FBF9F6] p-6 rounded-md border border-[#35121F]/10 shadow-sm reveal">
+              <h3 class="font-serif text-xl text-[#35121F] mb-4 border-b border-[#35121F]/10 pb-3"><span class="text-[#B49A78] italic mr-2">05.</span> Decoration</h3>
+              <div class="space-y-2" id="decor-group">
+                <button class="option-btn w-full flex justify-between items-center p-3 rounded-sm border border-[#35121F] bg-[#35121F] text-white transition-all shadow-md" data-price="0" data-name="Quilted Trellis & Pearls">
+                  <span class="text-sm font-medium">Quilted Trellis & Pearls</span><span class="text-xs opacity-80">Included</span>
+                </button>
+                <button class="option-btn w-full flex justify-between items-center p-3 rounded-sm border border-[#35121F]/20 bg-[#F1EBE4] hover:border-[#35121F] transition-all text-[#35121F]" data-price="0" data-name="Smooth Couture Satin">
+                  <span class="text-sm font-medium">Smooth Couture Satin</span><span class="text-xs opacity-60">Included</span>
+                </button>
+                <button class="option-btn w-full flex justify-between items-center p-3 rounded-sm border border-[#35121F]/20 bg-[#F1EBE4] hover:border-[#35121F] transition-all text-[#35121F]" data-price="30" data-name="Pearl Constellation">
+                  <span class="text-sm font-medium">Pearl Constellation</span><span class="text-xs opacity-60">+AED 30</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 06. Floral Toppings -->
+            <div class="bg-[#FBF9F6] p-6 rounded-md border border-[#35121F]/10 shadow-sm reveal">
+              <h3 class="font-serif text-xl text-[#35121F] mb-4 border-b border-[#35121F]/10 pb-3"><span class="text-[#B49A78] italic mr-2">06.</span> Floral Toppings</h3>
+              <div class="space-y-2" id="floral-group">
+                <button class="option-btn w-full flex justify-between items-center p-3 rounded-sm border border-[#35121F] bg-[#35121F] text-white transition-all shadow-md" data-price="0" data-name="Full Pink Rose Dome">
+                  <span class="text-sm font-medium">Full Pink Rose Dome</span><span class="text-xs opacity-80">Included</span>
+                </button>
+                <button class="option-btn w-full flex justify-between items-center p-3 rounded-sm border border-[#35121F]/20 bg-[#F1EBE4] hover:border-[#35121F] transition-all text-[#35121F]" data-price="75" data-name="Cascading Peonies">
+                  <span class="text-sm font-medium">Cascading Peonies</span><span class="text-xs opacity-60">+AED 75</span>
+                </button>
+                <button class="option-btn w-full flex justify-between items-center p-3 rounded-sm border border-[#35121F]/20 bg-[#F1EBE4] hover:border-[#35121F] transition-all text-[#35121F]" data-price="0" data-name="Delicate Crown Rosebuds">
+                  <span class="text-sm font-medium">Delicate Crown Rosebuds</span><span class="text-xs opacity-60">Included</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 07. Calligraphy & UAE Delivery -->
+          <div class="bg-[#FBF9F6] p-6 sm:p-8 rounded-md border border-[#35121F]/10 shadow-sm reveal">
+            <h3 class="font-serif text-2xl text-[#35121F] mb-5 border-b border-[#35121F]/10 pb-3"><span class="text-[#B49A78] italic mr-2">07.</span> Calligraphy & Delivery</h3>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="text-[10px] tracking-[0.15em] uppercase text-[#692B3C] font-semibold block mb-1">Cake Message</label>
+                <input id="d-msg" type="text" placeholder="e.g. Happy Birthday" class="couture-input w-full bg-white border-[#35121F]/20 text-[#35121F] placeholder-gray-400" />
+              </div>
+              <div>
+                <label class="text-[10px] tracking-[0.15em] uppercase text-[#692B3C] font-semibold block mb-1">Delivery Date *</label>
+                <input id="d-date" type="date" required class="couture-input w-full bg-white border-[#35121F]/20 text-[#35121F]" />
+              </div>
+              <div>
+                <label class="text-[10px] tracking-[0.15em] uppercase text-[#692B3C] font-semibold block mb-1">Your Name *</label>
+                <input id="d-name" type="text" placeholder="Full Name" required class="couture-input w-full bg-white border-[#35121F]/20 text-[#35121F] placeholder-gray-400" />
+              </div>
+              <div>
+                <label class="text-[10px] tracking-[0.15em] uppercase text-[#692B3C] font-semibold block mb-1">Mobile Number *</label>
+                <input id="d-phone" type="tel" placeholder="+971 50 123 4567" required class="couture-input w-full bg-white border-[#35121F]/20 text-[#35121F] placeholder-gray-400" />
+              </div>
+              <div>
+                <label class="text-[10px] tracking-[0.15em] uppercase text-[#692B3C] font-semibold block mb-1">Location</label>
+                <select id="d-location" class="couture-input w-full bg-white border-[#35121F]/20 text-[#35121F]">
+                  <option value="Dubai">Dubai</option>
+                  <option value="Abu Dhabi">Abu Dhabi</option>
+                  <option value="Sharjah">Sharjah</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-[10px] tracking-[0.15em] uppercase text-[#692B3C] font-semibold block mb-1">Quantity *</label>
+                <input id="d-qty" type="number" min="1" value="1" required class="couture-input w-full bg-white border-[#35121F]/20 text-[#35121F]" />
+              </div>
+            </div>
+          </div>
+
+          <!-- TOTAL BILL BOX -->
+          <div class="bg-[#E7DFD8] p-6 sm:p-8 rounded-md border border-[#35121F]/20 shadow-inner reveal">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6">
+              <div class="space-y-1 text-sm text-[#35121F] w-full sm:w-3/5">
+                <div class="flex justify-between border-b border-[#35121F]/10 pb-1 mb-2">
+                  <span class="font-semibold uppercase tracking-wider text-[10px]">Summary</span>
+                  <span id="sum-qty" class="font-semibold uppercase tracking-wider text-[10px]">Qty: 1</span>
+                </div>
+                <div class="flex justify-between"><span class="opacity-70">Size:</span> <span id="sum-size" class="font-medium text-right">1 Tier (1KG)</span></div>
+                <div class="flex justify-between"><span class="opacity-70">Flavour:</span> <span id="sum-flavour" class="font-medium text-right">Vanilla</span></div>
+                <div class="flex justify-between"><span class="opacity-70">Decor:</span> <span id="sum-decor" class="font-medium text-right">Quilted</span></div>
+              </div>
+              
+              <div class="text-left sm:text-right w-full sm:w-2/5 border-t sm:border-t-0 sm:border-l border-[#35121F]/20 pt-4 sm:pt-0 sm:pl-6">
+                <p class="text-xs uppercase tracking-widest text-[#692B3C] mb-1">Subtotal</p>
+                <p class="font-serif text-4xl text-[#241018] font-semibold">AED <span id="total-price">350</span></p>
+              </div>
+            </div>
+            
+            <button id="d-whatsapp" type="button" class="btn-rose-couture w-full py-4 text-xs font-bold tracking-[0.18em] uppercase flex items-center justify-center gap-2.5 mt-6 shadow-lg">
+              <i class="fa-brands fa-whatsapp text-base"></i> Send Order via WhatsApp
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CUPCAKE ANIMATED CAROUSEL ================= -->
+  <section id="featured" class="relative bg-gradient-to-br from-[#FDFBF7] via-[#F1EBE4] to-[#E8DFD3] py-24 lg:py-32 overflow-hidden border-t border-[#35121F]/10">
+    
+    <!-- Background Glowing Effects -->
+    <div class="absolute top-0 left-1/4 w-96 h-96 bg-[#E2D4D0] rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-pulse"></div>
+    <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-[#B49A78] rounded-full mix-blend-multiply filter blur-3xl opacity-30"></div>
+
+    <!-- Background Watermark Text -->
+    <div class="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden">
+      <span class="text-[20vw] font-serif font-bold text-[#35121F]/5 whitespace-nowrap tracking-tighter">Petit Fours</span>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-center">
+        
+        <!-- LEFT: Title -->
+        <div class="lg:col-span-3 text-center lg:text-left order-2 lg:order-1 z-20">
+          <h2 id="feat-title" class="font-serif text-4xl sm:text-5xl font-semibold text-[#35121F] leading-[1.1] transition-all duration-300">
+            Velours<br/>Cupcake
+          </h2>
+        </div>
+
+        <!-- CENTER: Card Stack -->
+        <div class="lg:col-span-6 relative h-[400px] sm:h-[480px] flex items-center justify-center order-1 lg:order-2">
+          <div id="feat-carousel" class="relative w-full max-w-[300px] h-[360px] sm:max-w-[340px] sm:h-[400px] flex items-center justify-center perspective-1000">
+            <!-- JS will populate cards here -->
+          </div>
+        </div>
+
+        <!-- RIGHT: Description -->
+        <div class="lg:col-span-3 text-center lg:text-left order-3 z-20">
+          <h3 id="feat-subtitle" class="font-sans font-bold text-[#35121F] text-lg mb-3 transition-all duration-300">
+            The Classic Vanilla
+          </h3>
+          <p id="feat-desc" class="text-sm text-[#35121F]/80 leading-relaxed font-light transition-all duration-300 min-h-[80px]">
+            A delicate vanilla bean sponge topped with silky Swiss meringue buttercream and a touch of gold.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- BOTTOM CONTROLS -->
+      <div class="mt-12 lg:mt-16 flex flex-col items-center justify-center gap-8 relative z-20">
+        
+        <!-- Counter & Arrows -->
+        <div class="flex items-center justify-between w-full max-w-md bg-white/40 backdrop-blur-md px-6 py-4 rounded-full border border-white/50 shadow-sm">
+          <span id="feat-counter" class="text-sm font-semibold text-[#35121F]/60 tracking-widest">
+            01 / 06
+          </span>
+          <div class="flex gap-3">
+            <button id="feat-prev" aria-label="Previous" class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#35121F] shadow-md hover:bg-[#35121F] hover:text-white transition-all">
+              <i class="fa-solid fa-arrow-left text-xs"></i>
+            </button>
+            <button id="feat-next" aria-label="Next" class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#35121F] shadow-md hover:bg-[#35121F] hover:text-white transition-all">
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- CTA Button -->
+        <a href="#boutique" class="bg-[#35121F] text-[#F1EBE4] font-semibold text-sm px-8 py-4 rounded-full shadow-xl hover:bg-[#692B3C] hover:-translate-y-0.5 transition-all flex items-center gap-3">
+          Order Cupcakes <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= BOUTIQUE / COLLECTIONS ================= -->
+  <section id="boutique" class="bg-[#F1EBE4] py-20 lg:py-28 border-t border-rose-luxury/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12 reveal">
+        <div>
+          <p class="text-[#B49A78] text-[11px] tracking-[0.3em] uppercase mb-3">The collection</p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-semibold leading-[1.05] tracking-tight">Signature cakes</h2>
+        </div>
+        <div class="flex flex-wrap gap-2" id="cat-tabs">
+          <button class="cat-tab active px-4 py-2 text-[11px] tracking-[0.2em] uppercase font-semibold border border-[#35121F] bg-[#35121F] text-white" data-cat="all">All</button>
+          <button class="cat-tab px-4 py-2 text-[11px] tracking-[0.2em] uppercase font-semibold border border-[#35121F]/25 text-[#35121F] hover:border-[#35121F]" data-cat="signature">Signature</button>
+          <button class="cat-tab px-4 py-2 text-[11px] tracking-[0.2em] uppercase font-semibold border border-[#35121F]/25 text-[#35121F] hover:border-[#35121F]" data-cat="modern">Modern</button>
+          <button class="cat-tab px-4 py-2 text-[11px] tracking-[0.2em] uppercase font-semibold border border-[#35121F]/25 text-[#35121F] hover:border-[#35121F]" data-cat="classic">Classic</button>
+        </div>
+      </div>
+
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- injected -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HERITAGE / ATELIER ================= -->
+  <section id="heritage" class="bg-[#35121F] text-white py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div class="reveal">
+          <div class="relative rounded-md overflow-hidden border border-rose-luxury/30 aspect-[4/3.5]">
+            <img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=1200&q=80"
+                 alt="Maison Velours atelier" loading="lazy" class="w-full h-full object-cover" />
+          </div>
+        </div>
+        <div class="reveal">
+          <p class="text-[#B49A78] text-[11px] tracking-[0.3em] uppercase mb-4">The atelier</p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-semibold leading-[1.05] tracking-tight mb-6">
+            Quiet luxury,<br/>
+            <span class="italic font-normal text-[#C8B292]">handmade in Dubai.</span>
+          </h2>
+          <p class="text-rose-blush/90 text-sm sm:text-base leading-relaxed mb-4">
+            Maison Velours is a small atelier in Al Quoz. Every cake is composed by hand — from sponge to finish — with ingredients we trust and patience we refuse to rush.
+          </p>
+          <p class="text-rose-blush/90 text-sm sm:text-base leading-relaxed mb-8">
+            We take a limited number of bespoke commissions each week so that every client gets our full attention.
+          </p>
+          <div class="grid grid-cols-3 gap-4 border-t border-rose-luxury/20 pt-6">
+            <div><p class="font-serif text-2xl text-white">8</p><p class="text-[10px] uppercase tracking-widest text-rose-luxury mt-1">Deliberate stages</p></div>
+            <div><p class="font-serif text-2xl text-white">48h</p><p class="text-[10px] uppercase tracking-widest text-rose-luxury mt-1">Minimum notice</p></div>
+            <div><p class="font-serif text-2xl text-white">UAE</p><p class="text-[10px] uppercase tracking-widest text-rose-luxury mt-1">Chilled delivery</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT / DELIVERY ================= -->
+  <section id="contact" class="bg-[#F1EBE4] py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+        <div class="reveal">
+          <p class="text-[#B49A78] text-[11px] tracking-[0.3em] uppercase mb-4">UAE delivery</p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-semibold leading-[1.05] tracking-tight mb-5">
+            Bring it to your table.
+          </h2>
+          <p class="text-[#692B3C]/80 text-sm sm:text-base leading-relaxed mb-8 max-w-md">
+            We deliver chilled across Dubai, Abu Dhabi and Sharjah. Orders inside Dubai are usually within 3 hours; the wider UAE within the day.
+          </p>
+          <div class="space-y-4 max-w-md">
+            <div class="light-rose-card p-4 flex items-start gap-4">
+              <div class="w-10 h-10 rounded-sm bg-[#35121F] flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-location-dot text-[#B49A78]"></i></div>
+              <div><p class="font-semibold text-sm">Atelier</p><p class="text-xs text-[#692B3C]/70 mt-1">Al Quoz Industrial 3, Dubai — by appointment</p></div>
+            </div>
+            <div class="light-rose-card p-4 flex items-start gap-4">
+              <div class="w-10 h-10 rounded-sm bg-[#35121F] flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-clock text-[#B49A78]"></i></div>
+              <div><p class="font-semibold text-sm">Hours</p><p class="text-xs text-[#692B3C]/70 mt-1">Mon–Sat · 9:00–19:00 · Sunday closed</p></div>
+            </div>
+            <div class="light-rose-card p-4 flex items-start gap-4">
+              <div class="w-10 h-10 rounded-sm bg-[#35121F] flex items-center justify-center flex-shrink-0"><i class="fa-brands fa-whatsapp text-[#B49A78]"></i></div>
+              <div><p class="font-semibold text-sm">WhatsApp</p><a href="https://wa.me/971500000000" target="_blank" rel="noopener" class="text-xs text-[#692B3C]/70 mt-1 hover:text-[#35121F] underline underline-offset-2">+971 50 000 0000</a></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="light-rose-card p-6 sm:p-8 reveal">
+          <h3 class="font-serif text-2xl font-semibold mb-1">Send an enquiry</h3>
+          <p class="text-xs text-[#692B3C]/70 mb-6">We reply within a few hours during opening times.</p>
+          <form id="contact-form" class="space-y-4">
+            <div>
+              <label for="c-name" class="text-[10px] tracking-[0.22em] uppercase text-[#692B3C] font-semibold block mb-2">Your name</label>
+              <input id="c-name" name="name" type="text" required class="couture-input w-full" placeholder="Full name" />
+            </div>
+            <div>
+              <label for="c-phone" class="text-[10px] tracking-[0.22em] uppercase text-[#692B3C] font-semibold block mb-2">Phone / WhatsApp</label>
+              <input id="c-phone" name="phone" type="tel" required class="couture-input w-full" placeholder="+971 …" />
+            </div>
+            <div>
+              <label for="c-msg" class="text-[10px] tracking-[0.22em] uppercase text-[#692B3C] font-semibold block mb-2">Brief</label>
+              <textarea id="c-msg" name="message" rows="4" required class="couture-input w-full resize-none" placeholder="Occasion, date, size, any inspiration…"></textarea>
+            </div>
+            <button type="submit" class="btn-burgundy-couture w-full py-4 text-xs font-bold tracking-[0.18em] uppercase flex items-center justify-center gap-2.5">
+              <i class="fa-brands fa-whatsapp text-base"></i> Send via WhatsApp
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-[#241018] text-rose-blush py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-sm border border-rose-luxury/70 bg-burgundy-800 flex items-center justify-center">
+              <span class="font-serif text-lg font-bold text-white tracking-wider">MV</span>
+            </div>
+            <div>
+              <p class="font-serif text-lg font-semibold tracking-[0.16em] text-white">MAISON VELOURS</p>
+              <p class="text-[10px] tracking-[0.3em] uppercase text-rose-luxury mt-0.5">Bespoke cake atelier · Dubai</p>
+            </div>
+          </div>
+          <p class="text-sm text-rose-blush/70 max-w-sm leading-relaxed">
+            A small Dubai atelier composing cakes in eight deliberate stages. Made to order. Delivered chilled.
+          </p>
+        </div>
+        <div>
+          <p class="text-[10px] tracking-[0.3em] uppercase text-rose-luxury mb-4">Navigate</p>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#home" class="hover:text-white transition-colors">Home</a></li>
+            <li><a href="#story-assembly" class="hover:text-white transition-colors">Layer story</a></li>
+            <li><a href="#designer" class="hover:text-white transition-colors">Custom designer</a></li>
+            <li><a href="#boutique" class="hover:text-white transition-colors">Collection</a></li>
+            <li><a href="#heritage" class="hover:text-white transition-colors">Atelier</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-[10px] tracking-[0.3em] uppercase text-rose-luxury mb-4">Contact</p>
+          <ul class="space-y-2 text-sm">
+            <li><a href="https://wa.me/971500000000" target="_blank" rel="noopener" class="hover:text-white transition-colors"><i class="fa-brands fa-whatsapp mr-2 text-rose-luxury"></i>+971 50 000 0000</a></li>
+            <li><a href="https://instagram.com" target="_blank" rel="noopener" class="hover:text-white transition-colors"><i class="fa-brands fa-instagram mr-2 text-rose-luxury"></i>@maisonvelours</a></li>
+            <li class="text-rose-blush/60"><i class="fa-solid fa-location-dot mr-2 text-rose-luxury"></i>Al Quoz, Dubai</li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-10 pt-6 border-t border-rose-luxury/20 flex flex-col sm:flex-row justify-between gap-3 text-[11px] tracking-widest uppercase text-rose-blush/60">
+        <p>© <span id="year"></span> Maison Velours. All rights reserved.</p>
+        <p>Made in Dubai · UAE</p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/971500000000" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"
+     class="whatsapp-float">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- QUICK VIEW -->
+  <div id="quickview-modal" class="modal-backdrop">
+    <div class="bg-[#FBF9F6] rounded-md max-w-2xl w-full overflow-hidden relative shadow-2xl">
+      <button id="qv-close" class="absolute top-3 right-3 w-9 h-9 rounded-sm bg-[#FBF9F6] border border-[#35121F]/20 flex items-center justify-center text-[#35121F] hover:bg-[#F1EBE4] z-10" aria-label="Close">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="grid grid-cols-1 sm:grid-cols-2">
+        <img id="qv-img" src="" alt="" class="w-full h-64 sm:h-full object-cover" />
+        <div class="p-6 sm:p-8">
+          <p id="qv-cat" class="text-[10px] tracking-[0.3em] uppercase text-[#B49A78] mb-2"></p>
+          <h3 id="qv-name" class="font-serif text-2xl font-semibold mb-3"></h3>
+          <p id="qv-desc" class="text-sm text-[#692B3C]/80 leading-relaxed mb-5"></p>
+          <p id="qv-price" class="font-serif text-xl text-[#35121F] mb-6"></p>
+          <a id="qv-wa" href="#" target="_blank" rel="noopener"
+             class="btn-burgundy-couture w-full py-3.5 text-xs font-bold tracking-[0.18em] uppercase flex items-center justify-center gap-2">
+            <i class="fa-brands fa-whatsapp"></i> Enquire on WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN -->
+  <div id="admin-modal" class="modal-backdrop">
+    <div class="bg-[#FBF9F6] rounded-md max-w-md w-full p-8 relative shadow-2xl">
+      <button id="admin-close" class="absolute top-3 right-3 w-9 h-9 rounded-sm bg-[#FBF9F6] border border-[#35121F]/20 flex items-center justify-center text-[#35121F] hover:bg-[#F1EBE4]" aria-label="Close">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="text-center mb-6">
+        <div class="w-12 h-12 rounded-sm bg-[#35121F] flex items-center justify-center mx-auto mb-3">
+          <i class="fa-solid fa-lock text-[#B49A78] text-lg"></i>
+        </div>
+        <h3 class="font-serif text-2xl font-semibold">Atelier admin</h3>
+        <p class="text-xs text-[#692B3C]/70 mt-1">Owner dashboard</p>
+      </div>
+      <form id="admin-form" class="space-y-4">
+        <input type="email" placeholder="Email" class="couture-input w-full" required />
+        <input type="password" placeholder="Password" class="couture-input w-full" required />
+        <button type="submit" class="btn-burgundy-couture w-full py-3.5 text-xs font-bold tracking-[0.18em] uppercase">Sign in</button>
+        <p id="admin-note" class="text-[11px] text-[#692B3C]/60 text-center">Demo only — backend not connected.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= SCRIPTS ================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      const $ = (s, r = document) => r.querySelector(s);
+      const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Year
+      if ($('#year')) $('#year').textContent = new Date().getFullYear();
+
+      // Mobile menu
+      const mobBtn = $('#mobile-menu-btn');
+      const mobMenu = $('#mobile-menu');
+      if (mobBtn && mobMenu) {
+        mobBtn.addEventListener('click', () => {
+          const open = mobMenu.classList.toggle('open');
+          mobBtn.setAttribute('aria-expanded', String(open));
+          mobBtn.querySelector('i').className = open ? 'fa-solid fa-xmark text-lg' : 'fa-solid fa-bars text-lg';
+        });
+        $$('.mobile-nav-link').forEach(a => a.addEventListener('click', () => {
+          mobMenu.classList.remove('open');
+          mobBtn.setAttribute('aria-expanded', 'false');
+          mobBtn.querySelector('i').className = 'fa-solid fa-bars text-lg';
+        }));
+      }
+
+      // Language toggle
+      const langToggle = $('#lang-toggle');
+      if (langToggle) {
+        let isArabic = false;
+        langToggle.addEventListener('click', () => {
+          isArabic = !isArabic;
+          document.documentElement.lang = isArabic ? 'ar' : 'en';
+          document.documentElement.dir = isArabic ? 'rtl' : 'ltr';
+          $('#lang-label').textContent = isArabic ? 'English' : 'العربية';
+        });
+      }
+
+      // Reveal
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.12 });
+      $$('.reveal').forEach(el => io.observe(el));
+
+      // Admin modal
+      const adminModal = $('#admin-modal');
+      if (adminModal) {
+        const openAdmin = () => adminModal.classList.add('open');
+        const closeAdmin = () => adminModal.classList.remove('open');
+        $('#open-admin-btn').addEventListener('click', openAdmin);
+        $('#admin-close').addEventListener('click', closeAdmin);
+        adminModal.addEventListener('click', (e) => { if (e.target === adminModal) closeAdmin(); });
+        $('#admin-form').addEventListener('submit', (e) => { e.preventDefault(); });
+      }
+
+      // Quick view
+      const qvModal = $('#quickview-modal');
+      if (qvModal) {
+        const qvClose = () => qvModal.classList.remove('open');
+        $('#qv-close').addEventListener('click', qvClose);
+        qvModal.addEventListener('click', (e) => { if (e.target === qvModal) qvClose(); });
+      }
+
+      // ---------- Products ----------
+      const products = [
+        { id: 'velours-signature', name: 'Velours Signature', category: 'signature', price: 'From AED 380',
+          desc: 'Madagascar vanilla sponge, silk buttercream, finished with a quiet gold leaf accent.',
+          img: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80' },
+        { id: 'oxblood-chocolate', name: 'Oxblood Chocolate', category: 'signature', price: 'From AED 420',
+          desc: 'Dark chocolate & espresso layered with ganache, finished in deep oxblood buttercream.',
+          img: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80' },
+        { id: 'pistachio-rose', name: 'Pistachio & Rose', category: 'modern', price: 'From AED 440',
+          desc: 'Sicilian pistachio sponge, rose cream, delicate dried petals and crushed nuts.',
+          img: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=80' },
+        { id: 'lemon-elderflower', name: 'Lemon & Elderflower', category: 'modern', price: 'From AED 360',
+          desc: 'Bright lemon sponge, elderflower syrup, whipped mascarpone and citrus zest.',
+          img: 'https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=800&q=80' },
+        { id: 'celebration-classic', name: 'Celebration Classic', category: 'classic', price: 'From AED 400',
+          desc: 'Three-tier vanilla bean, dressed in smooth fondant — the timeless centrepiece.',
+          img: 'https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=800&q=80' },
+        { id: 'atelier-naked', name: 'Atelier Naked', category: 'classic', price: 'From AED 340',
+          desc: 'Semi-dressed sponge, seasonal berries, minimal frosting — quiet and honest.',
+          img: 'https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=800&q=80' }
+      ];
+
+      const grid = $('#product-grid');
+      const catTabs = $$('#cat-tabs .cat-tab');
+      let activeCat = 'all';
+
+      function renderProducts() {
+        if (!grid) return;
+        const list = activeCat === 'all' ? products : products.filter(p => p.category === activeCat);
+        grid.innerHTML = list.map(p => `
+          <article class="light-rose-card overflow-hidden group reveal in" data-id="${p.id}">
+            <div class="aspect-[4/3.3] overflow-hidden">
+              <img src="${p.img}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            </div>
+            <div class="p-5">
+              <p class="text-[10px] tracking-[0.28em] uppercase text-[#B49A78] mb-2">${p.category}</p>
+              <h3 class="font-serif text-xl font-semibold leading-tight mb-2">${p.name}</h3>
+              <p class="text-sm text-[#692B3C]/75 leading-relaxed line-clamp-2 mb-4">${p.desc}</p>
+              <div class="flex items-center justify-between pt-3 border-t border-[#35121F]/10">
+                <span class="text-sm font-semibold text-[#35121F]">${p.price}</span>
+                <button class="qv-btn text-[11px] tracking-[0.18em] uppercase font-semibold text-[#692B3C] hover:text-[#35121F] transition-colors" data-id="${p.id}">
+                  Quick view <i class="fa-solid fa-arrow-right ml-1"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+        `).join('');
+
+        $$('.qv-btn', grid).forEach(btn => {
+          btn.addEventListener('click', () => openQuickView(btn.dataset.id));
+        });
+      }
+
+      function openQuickView(id) {
+        const p = products.find(x => x.id === id);
+        if (!p || !qvModal) return;
+        $('#qv-img').src = p.img;
+        $('#qv-img').alt = p.name;
+        $('#qv-cat').textContent = p.category;
+        $('#qv-name').textContent = p.name;
+        $('#qv-desc').textContent = p.desc;
+        $('#qv-price').textContent = p.price;
+        $('#qv-wa').href = 'https://wa.me/971500000000?text=' + encodeURIComponent(`Hello TOUT de SWEET — I'd like to enquire about the ${p.name}.`);
+        qvModal.classList.add('open');
+      }
+
+      catTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          catTabs.forEach(t => {
+            t.classList.remove('active', 'bg-[#35121F]', 'text-white', 'border-[#35121F]');
+            t.classList.add('text-[#35121F]', 'border-[#35121F]/25');
+          });
+          tab.classList.add('active');
+          activeCat = tab.dataset.cat;
+          renderProducts();
+        });
+      });
+
+      renderProducts();
+
+      // ==========================================
+      // LIVE 3D CAKE CONFIGURATOR & BILLING
+      // ==========================================
+      let scene, camera, renderer, cakeGroup, plateGroup;
+      let isDragging = false, previousMousePosition = { x: 0, y: 0 }, targetRotationY = 0, currentRotationY = 0;
+      let is3DInitialized = false;
+
+      const state = {
+        basePrice: 350, size: '1 Tier (1KG)',
+        flavour: 'Golden Yellow – Vanilla Sponge', // Fixed default
+        flavourPrice: 0,
+        filling: 'Swiss Rose Buttercream', fillingPrice: 0,
+        color: 'Rosewater',
+        decor: 'Quilted Trellis & Pearls', decorPrice: 0,
+        floral: 'Full Pink Rose Dome', floralPrice: 0,
+        qty: 1
+      };
+
+      // ADDED BACK colorHexMap
+      const colorHexMap = {
+        'Rosewater': 0xC49A9B, 
+        'Warm Ivory': 0xF1EBE4, 
+        'Burgundy Velvet': 0x35121F, 
+        'Champagne': 0xB49A78
+      };
+
+      const spongeColorHexMap = {
+        'Golden Yellow – Vanilla Sponge': 0xE6C875,
+        'Chocolate Brown – Chocolate Sponge': 0x5C3A21,
+        'Deep Red – Red Velvet': 0x8B0000,
+        'Light Pink – Strawberry Sponge': 0xF4C2C2,
+        'White / Ivory – Vanilla or White Choc': 0xFAF5EF,
+        'Pistachio Green – Pistachio Sponge': 0x93C572
+      };
+
+      function init3D() {
+        const container = document.getElementById('cake-3d-container');
+        if (!container || !window.THREE) return;
+
+        scene = new THREE.Scene();
+        
+        camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
+        camera.position.set(0, 4.5, 11);
+        camera.lookAt(0, 2, 0);
+
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(container.clientWidth, container.clientHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.outputEncoding = THREE.sRGBEncoding;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 0.95; 
+        container.appendChild(renderer.domElement);
+
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.45); 
+        scene.add(ambientLight);
+
+        const dirLight = new THREE.DirectionalLight(0xfff5e8, 0.8); 
+        dirLight.position.set(5, 10, 5);
+        dirLight.castShadow = true;
+        dirLight.shadow.mapSize.width = 1024;
+        dirLight.shadow.mapSize.height = 1024;
+        dirLight.shadow.camera.near = 1;
+        dirLight.shadow.camera.far = 25;
+        dirLight.shadow.camera.left = -8;
+        dirLight.shadow.camera.right = 8;
+        dirLight.shadow.camera.top = 8;
+        dirLight.shadow.camera.bottom = -8;
+        scene.add(dirLight);
+
+        const fillLight = new THREE.DirectionalLight(0xffffff, 0.3); 
+        fillLight.position.set(-5, 5, -5);
+        scene.add(fillLight);
+
+        const envCanvas = document.createElement('canvas');
+        envCanvas.width = 512; envCanvas.height = 256;
+        const ctx = envCanvas.getContext('2d');
+        const grad = ctx.createLinearGradient(0, 0, 0, 256);
+        grad.addColorStop(0, '#ffffff');
+        grad.addColorStop(0.5, '#dcdcdc');
+        grad.addColorStop(1, '#3a1a28');
+        ctx.fillStyle = grad; ctx.fillRect(0, 0, 512, 256);
+        const envTexture = new THREE.CanvasTexture(envCanvas);
+        envTexture.mapping = THREE.EquirectangularReflectionMapping;
+        scene.environment = envTexture;
+
+        plateGroup = new THREE.Group();
+        const plateGeo = new THREE.CylinderGeometry(4.5, 4.5, 0.2, 64);
+        const plateMat = new THREE.MeshStandardMaterial({ color: 0xFBF9F6, roughness: 0.2, metalness: 0.1 });
+        const plate = new THREE.Mesh(plateGeo, plateMat);
+        plate.position.y = -0.1;
+        plate.receiveShadow = true;
+        plateGroup.add(plate);
+        
+        const goldRimGeo = new THREE.TorusGeometry(4.5, 0.05, 16, 64);
+        const goldRimMat = new THREE.MeshStandardMaterial({ color: 0xD4AF6E, metalness: 0.9, roughness: 0.2 });
+        const goldRim = new THREE.Mesh(goldRimGeo, goldRimMat);
+        goldRim.rotation.x = Math.PI / 2;
+        goldRim.position.y = -0.1;
+        plateGroup.add(goldRim);
+        scene.add(plateGroup);
+
+        cakeGroup = new THREE.Group();
+        scene.add(cakeGroup);
+
+        const dom = renderer.domElement;
+        dom.addEventListener('pointerdown', (e) => { isDragging = true; previousMousePosition = { x: e.offsetX, y: e.offsetY }; });
+        dom.addEventListener('pointermove', (e) => {
+          if (isDragging) {
+            targetRotationY += (e.offsetX - previousMousePosition.x) * 0.01;
+            previousMousePosition = { x: e.offsetX, y: e.offsetY };
+          }
+        });
+        window.addEventListener('pointerup', () => { isDragging = false; });
+
+        window.addEventListener('resize', () => {
+          if (!container) return;
+          camera.aspect = container.clientWidth / container.clientHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(container.clientWidth, container.clientHeight);
+        });
+
+        function animate() {
+          requestAnimationFrame(animate);
+          if (!isDragging) targetRotationY += 0.003;
+          currentRotationY += (targetRotationY - currentRotationY) * 0.08;
+          cakeGroup.rotation.y = currentRotationY;
+          plateGroup.rotation.y = currentRotationY;
+          renderer.render(scene, camera);
+        }
+        animate();
+        
+        is3DInitialized = true;
+        buildCake(); 
+      }
+
+      function buildCake() {
+        if (!is3DInitialized || !cakeGroup) return;
+        
+        // Clear memory properly
+        while(cakeGroup.children.length > 0){ 
+          const child = cakeGroup.children[0];
+          if (child.geometry) child.geometry.dispose();
+          if (child.material) {
+            if (Array.isArray(child.material)) child.material.forEach(m => m.dispose());
+            else child.material.dispose();
+          }
+          cakeGroup.remove(child); 
+        }
+
+        const frostingColor = colorHexMap[state.color] || 0xF1EBE4;
+        const spongeColor = spongeColorHexMap[state.flavour] || 0xE6C875; 
+
+        let tierCount = 1;
+        if (state.size.includes('2 Tiers')) tierCount = 2;
+        if (state.size.includes('3 Tiers')) tierCount = 3;
+        if (state.size.includes('Custom Royal')) tierCount = 4;
+
+        const tiers = [
+          { r: 2.6, h: 1.6, y: 0.8 },
+          { r: 1.9, h: 1.4, y: 2.3 },
+          { r: 1.3, h: 1.2, y: 3.6 },
+          { r: 0.8, h: 1.0, y: 4.7 }
+        ];
+
+        const frostingMat = new THREE.MeshStandardMaterial({
+          color: frostingColor, roughness: 0.65, metalness: 0.05
+        });
+        
+        const spongeMat = new THREE.MeshStandardMaterial({
+          color: spongeColor, roughness: 0.9, metalness: 0.0
+        });
+
+        const pearlMat = new THREE.MeshPhysicalMaterial({
+          color: 0xFFFFFF, roughness: 0.1, metalness: 0.2, clearcoat: 1.0, clearcoatRoughness: 0.1
+        });
+
+        for (let i = 0; i < tierCount; i++) {
+          const t = tiers[i];
+          
+          // 1. SPONGE LAYER (Inside/Body)
+          const spongeH = t.h - 0.4; 
+          const spongeGeo = new THREE.CylinderGeometry(t.r - 0.05, t.r - 0.05, spongeH, 64);
+          const spongeMesh = new THREE.Mesh(spongeGeo, spongeMat);
+          spongeMesh.position.y = t.y;
+          spongeMesh.castShadow = true; spongeMesh.receiveShadow = true;
+          cakeGroup.add(spongeMesh);
+
+          // 2. BOTTOM FROSTING
+          const botFrostGeo = new THREE.CylinderGeometry(t.r, t.r, 0.25, 64);
+          const botFrostMesh = new THREE.Mesh(botFrostGeo, frostingMat);
+          botFrostMesh.position.y = t.y - (t.h / 2) + 0.125;
+          botFrostMesh.castShadow = true;
+          cakeGroup.add(botFrostMesh);
+
+          // 3. TOP FROSTING
+          const topFrostGeo = new THREE.CylinderGeometry(t.r, t.r, 0.25, 64);
+          const topFrostMesh = new THREE.Mesh(topFrostGeo, frostingMat);
+          topFrostMesh.position.y = t.y + (t.h / 2) - 0.125;
+          topFrostMesh.castShadow = true;
+          cakeGroup.add(topFrostMesh);
+
+          // 4. TOP CAP (So we don't see the hollow inside)
+          const capGeo = new THREE.CylinderGeometry(t.r + 0.02, t.r + 0.02, 0.05, 64);
+          const capMesh = new THREE.Mesh(capGeo, frostingMat);
+          capMesh.position.y = t.y + (t.h / 2);
+          capMesh.castShadow = true;
+          cakeGroup.add(capMesh);
+
+          // 5. PIPING PEARLS (Optional decoration)
+          if (state.decor === 'Quilted Trellis & Pearls' || state.decor === 'Pearl Constellation') {
+            const beadGeo = new THREE.SphereGeometry(0.12, 16, 16);
+            const beadCount = Math.floor(t.r * 8);
+            for (let j = 0; j < beadCount; j++) {
+              const angle = (j / beadCount) * Math.PI * 2;
+              const bead = new THREE.Mesh(beadGeo, pearlMat);
+              bead.position.set(Math.cos(angle) * (t.r + 0.02), t.y + (t.h / 2) - 0.25, Math.sin(angle) * (t.r + 0.02));
+              bead.castShadow = true;
+              cakeGroup.add(bead);
+            }
+          }
+        }
+
+        // Add Florals on top tier
+        const topTier = tiers[tierCount - 1];
+        const topY = topTier.y + topTier.h / 2 + 0.1;
+
+        if (state.floral !== 'None') {
+          const floralCount = state.floral.includes('Dome') ? 18 : state.floral.includes('Peonies') ? 10 : 6;
+          const pinkMat = new THREE.MeshStandardMaterial({ color: 0xE2D4D0, roughness: 0.8 });
+          const roseMat = new THREE.MeshStandardMaterial({ color: 0xC49A9B, roughness: 0.8 });
+          const sageMat = new THREE.MeshStandardMaterial({ color: 0x89937F, roughness: 0.9 });
+
+          for (let k = 0; k < floralCount; k++) {
+            const angle = Math.random() * Math.PI * 2;
+            const dist = Math.random() * (topTier.r - 0.2);
+            const fx = Math.cos(angle) * dist;
+            const fz = Math.sin(angle) * dist;
+            const fy = topY + Math.random() * 0.3;
+
+            const fGeo = new THREE.SphereGeometry(0.2 + Math.random()*0.15, 16, 16);
+            const flower = new THREE.Mesh(fGeo, k % 2 === 0 ? pinkMat : roseMat);
+            flower.position.set(fx, fy, fz);
+            flower.scale.y = 0.6; 
+            flower.castShadow = true;
+            cakeGroup.add(flower);
+
+            if (Math.random() > 0.5) {
+              const lGeo = new THREE.SphereGeometry(0.15, 8, 8);
+              const leaf = new THREE.Mesh(lGeo, sageMat);
+              leaf.position.set(fx + (Math.random()-0.5)*0.4, fy - 0.1, fz + (Math.random()-0.5)*0.4);
+              leaf.scale.set(1, 0.2, 0.5);
+              cakeGroup.add(leaf);
+            }
+          }
+        }
+      }
+
+      function setupOptionGroup(groupId, stateKey, priceKey = null) {
+        const group = document.getElementById(groupId);
+        if(!group) return;
+        const btns = group.querySelectorAll('.option-btn');
+        
+        btns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            btns.forEach(b => {
+              b.classList.remove('bg-[#35121F]', 'text-white', 'border-[#35121F]', 'shadow-md');
+              b.classList.add('bg-[#F1EBE4]', 'text-[#35121F]', 'border-[#35121F]/20');
+            });
+            btn.classList.remove('bg-[#F1EBE4]', 'text-[#35121F]', 'border-[#35121F]/20');
+            btn.classList.add('bg-[#35121F]', 'text-white', 'border-[#35121F]', 'shadow-md');
+            
+            state[stateKey] = btn.dataset.name;
+            if (priceKey && btn.dataset.price) state[priceKey] = parseFloat(btn.dataset.price);
+            
+            updateBill();
+            buildCake(); 
+          });
+        });
+      }
+
+      setupOptionGroup('size-group', 'size', 'basePrice');
+      setupOptionGroup('flavour-group', 'flavour', 'flavourPrice');
+      setupOptionGroup('filling-group', 'filling', 'fillingPrice');
+      setupOptionGroup('color-group', 'color');
+      setupOptionGroup('decor-group', 'decor', 'decorPrice');
+      setupOptionGroup('floral-group', 'floral', 'floralPrice');
+
+      function updateBill() {
+        const qtyInput = document.getElementById('d-qty');
+        if (qtyInput) state.qty = parseInt(qtyInput.value) || 1;
+
+        const itemTotal = state.basePrice + state.flavourPrice + state.fillingPrice + state.decorPrice + state.floralPrice;
+        const grandTotal = itemTotal * state.qty;
+
+        if ($('#sum-qty')) $('#sum-qty').innerText = `Qty: ${state.qty}`;
+        if ($('#sum-size')) $('#sum-size').innerText = state.size;
+        if ($('#sum-flavour')) $('#sum-flavour').innerText = state.flavour;
+        if ($('#sum-decor')) $('#sum-decor').innerText = state.decor;
+        if ($('#total-price')) $('#total-price').innerText = grandTotal.toLocaleString();
+      }
+
+      if ($('#d-qty')) {
+        $('#d-qty').addEventListener('input', () => { updateBill(); });
+      }
+
+      // WhatsApp Order
+      if ($('#d-whatsapp')) {
+        $('#d-whatsapp').addEventListener('click', (e) => {
+          e.preventDefault();
+          const name = $('#d-name').value.trim();
+          const phone = $('#d-phone').value.trim();
+          const date = $('#d-date').value;
+          
+          if (!name || !phone || !date) {
+            alert('Please fill in Name, Mobile Number, and Delivery Date.');
+            return;
+          }
+
+          const msg = $('#d-msg').value.trim();
+          const location = $('#d-location').value;
+          const total = $('#total-price').innerText;
+          
+          let lines = [
+            `*🍰 NEW CAKE ORDER - TOUT de SWEET*`,
+            `----------------------------------`,
+            `*👤 Name:* ${name}`,
+            `*📱 Phone:* ${phone}`,
+            `*📍 Location:* ${location}`,
+            `*📅 Delivery Date:* ${date}`,
+            `----------------------------------`,
+            `*🎂 Cake Details:*`,
+            `• *Size:* ${state.size} (Qty: ${state.qty})`,
+            `• *Sponge:* ${state.flavour}`,
+            `• *Filling:* ${state.filling}`,
+            `• *Frosting Color:* ${state.color}`,
+            `• *Decoration:* ${state.decor}`,
+            `• *Florals:* ${state.floral}`,
+          ];
+
+          if (msg) lines.push(`• *Message:* "${msg}"`);
+
+          lines.push(`----------------------------------`);
+          lines.push(`*💰 Estimated Total:* AED ${total}`);
+          lines.push(`_(Delivery charges calculated separately)_`);
+
+          window.open(`https://wa.me/971500000000?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
+        });
+      }
+
+      // Contact form
+      if ($('#contact-form')) {
+        $('#contact-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = $('#c-name').value.trim();
+          const phone = $('#c-phone').value.trim();
+          const msg = $('#c-msg').value.trim();
+          const text = `Hello TOUT de SWEET —\nName: ${name}\nPhone: ${phone}\nBrief: ${msg}`;
+          window.open('https://wa.me/971500000000?text=' + encodeURIComponent(text), '_blank', 'noopener');
+        });
+      }
+
+      // Hero video pause logic
+      const heroVid = document.getElementById('hero-video');
+      if (heroVid) {
+        const saveData = navigator.connection && navigator.connection.saveData;
+        if (reduceMotion || saveData) {
+          heroVid.pause();
+          heroVid.removeAttribute('autoplay');
+          heroVid.removeAttribute('loop');
+        }
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) heroVid.pause();
+          else if (!reduceMotion && !saveData) heroVid.play().catch(() => {});
+        });
+        heroVid.addEventListener('error', () => { heroVid.style.display = 'none'; });
+      }
+
+      // Initialize 3D & Bill on Load
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          init3D();
+          updateBill();
+        }, 100);
+      });
+
+
+
+            // ==========================================
+      // FEATURED CUPCAKE CAROUSEL
+      // ==========================================
+      const featuredData = [
+        {
+          title: "Velours<br/>Signature",
+          subtitle: "Vanilla Bean Cupcake",
+          desc: "Madagascar vanilla sponge, silk buttercream, finished with a delicate gold leaf accent.",
+          img: "https://images.unsplash.com/photo-1550617931-e17a7b70dce2?auto=format&fit=crop&w=600&q=80",
+          badge: "Bestseller"
+        },
+        {
+          title: "Red Velvet<br/>Rose",
+          subtitle: "Classic Red Velvet",
+          desc: "Deep red cocoa sponge topped with a swirl of cream cheese frosting and rose petals.",
+          img: "https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?auto=format&fit=crop&w=600&q=80",
+          badge: "Popular"
+        },
+        {
+          title: "Pistachio<br/>Bloom",
+          subtitle: "Pistachio Cupcake",
+          desc: "Sicilian pistachio sponge, rosewater cream, and crushed roasted pistachios.",
+          img: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=600&q=80",
+          badge: "Chef's Pick"
+        },
+        {
+          title: "Lemon<br/>Zest",
+          subtitle: "Lemon Elderflower",
+          desc: "Bright lemon sponge, elderflower syrup, and a delicate meringue peak.",
+          img: "https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=600&q=80",
+          badge: "Seasonal"
+        },
+        {
+          title: "Double<br/>Chocolate",
+          subtitle: "Dark Valrhona",
+          desc: "Intense dark chocolate sponge with a molten ganache center and cocoa dust.",
+          img: "https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?auto=format&fit=crop&w=600&q=80",
+          badge: "Rich"
+        }
+      ];
+
+      let currentFeatIndex = 0;
+      const totalFeat = featuredData.length;
+      const carouselContainer = document.getElementById('feat-carousel');
+
+      if (carouselContainer) {
+        featuredData.forEach((data, index) => {
+          const card = document.createElement('div');
+          card.className = 'feat-card pos-hidden';
+          card.innerHTML = `
+            <div class="feat-card-badge">${data.badge}</div>
+            <img src="${data.img}" alt="${data.subtitle}" class="feat-card-img" loading="lazy" />
+          `;
+          carouselContainer.appendChild(card);
+        });
+
+        const cards = document.querySelectorAll('.feat-card');
+        const titleEl = document.getElementById('feat-title');
+        const subTitleEl = document.getElementById('feat-subtitle');
+        const descEl = document.getElementById('feat-desc');
+        const counterEl = document.getElementById('feat-counter');
+
+        function updateFeatCarousel() {
+          titleEl.style.opacity = 0;
+          subTitleEl.style.opacity = 0;
+          descEl.style.opacity = 0;
+
+          setTimeout(() => {
+            const data = featuredData[currentFeatIndex];
+            titleEl.innerHTML = data.title;
+            subTitleEl.innerText = data.subtitle;
+            descEl.innerText = data.desc;
+            
+            titleEl.style.opacity = 1;
+            subTitleEl.style.opacity = 1;
+            descEl.style.opacity = 1;
+          }, 300);
+
+          counterEl.innerText = `0${currentFeatIndex + 1} / 0${totalFeat}`;
+
+          cards.forEach((card, index) => {
+            card.className = 'feat-card'; 
+            
+            if (index === currentFeatIndex) {
+              card.classList.add('pos-center');
+            } else if (index === (currentFeatIndex - 1 + totalFeat) % totalFeat) {
+              card.classList.add('pos-left');
+            } else if (index === (currentFeatIndex + 1) % totalFeat) {
+              card.classList.add('pos-right');
+            } else {
+              card.classList.add('pos-hidden');
+            }
+          });
+        }
+
+        document.getElementById('feat-next').addEventListener('click', () => {
+          currentFeatIndex = (currentFeatIndex + 1) % totalFeat;
+          updateFeatCarousel();
+        });
+
+        document.getElementById('feat-prev').addEventListener('click', () => {
+          currentFeatIndex = (currentFeatIndex - 1 + totalFeat) % totalFeat;
+          updateFeatCarousel();
+        });
+
+        updateFeatCarousel();
+      }
+      
+
+
+    })();
+  </script>
+</body>
+</html>
